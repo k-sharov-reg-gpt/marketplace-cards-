@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Склад деталей — топологическая карта: состояния</title>
+<style>
+  :root{
+    --bg:#0f1417; --panel:#171f24; --ink:#e8eef2; --muted:#93a4ae;
+    --line:#2b3941; --ok:#3fb98a; --warn:#e0a33a; --bad:#d8605a; --info:#4f9dd6; --violet:#8f7fd4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding:28px}
+  header{max-width:1400px;margin:0 auto 18px}
+  h1{font-size:22px;margin:0 0 6px;font-weight:600}
+  .sub{color:var(--muted);font-size:13.5px;max-width:900px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .wrap{max-width:1400px;margin:0 auto;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+  svg{display:block;width:100%;height:auto}
+  .node rect{stroke-width:1.6;rx:10}
+  .node text{fill:var(--ink);font-size:12.5px}
+  .node .t{font-size:13.5px;font-weight:600}
+  .node .s{fill:var(--muted);font-size:11.5px}
+  .edge{fill:none;stroke:var(--line);stroke-width:1.6;marker-end:url(#arr)}
+  .edge.ok{stroke:var(--ok)} .edge.warn{stroke:var(--warn)} .edge.bad{stroke:var(--bad)}
+  .edge.info{stroke:var(--info)} .edge.vio{stroke:var(--violet)}
+  .elabel{fill:var(--muted);font-size:11px}
+  footer{max-width:1400px;margin:14px auto 0;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Карта 1. Жизненный цикл вещи: состояния и переходы</h1>
+  <div class="sub">Каждая стрелка — событие в журнале. Состояние меняется только событием, вручную не ставится. Жёлтым — проблемные состояния, красным — выходы из оборота.</div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--ok)"></i>нормальный ход</span>
+    <span><i class="dot" style="background:var(--warn)"></i>требует внимания / таймер</span>
+    <span><i class="dot" style="background:var(--bad)"></i>выбытие / потеря</span>
+    <span><i class="dot" style="background:var(--info)"></i>приёмка</span>
+    <span><i class="dot" style="background:var(--violet)"></i>исправление</span>
+  </div>
+</header>
+
+<div class="wrap">
+<svg viewBox="0 0 1240 790" width="1240" height="790" role="img" aria-label="Схема состояний вещи">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d909b"/>
+    </marker>
+  </defs>
+
+  <!-- Ожидает приёмки -->
+  <g class="node">
+    <rect x="30" y="60" width="190" height="66" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="46" y="87">Ожидает приёмки</text>
+    <text class="s" x="46" y="107">пришло, документ есть,</text>
+    <text class="s" x="46" y="121">ещё не сверено</text>
+  </g>
+
+  <!-- На карантине -->
+  <g class="node">
+    <rect x="30" y="200" width="190" height="66" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="46" y="227">На карантине</text>
+    <text class="s" x="46" y="247">нет документа или</text>
+    <text class="s" x="46" y="261">пришло не по документу</text>
+  </g>
+
+  <!-- На месте -->
+  <g class="node">
+    <rect x="420" y="60" width="200" height="66" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="436" y="87">На месте</text>
+    <text class="s" x="436" y="107">стоит в конкретном месте,</text>
+    <text class="s" x="436" y="121">доступна для выдачи</text>
+  </g>
+
+  <!-- В пути -->
+  <g class="node">
+    <rect x="420" y="200" width="200" height="66" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="436" y="227">В пути</text>
+    <text class="s" x="436" y="247">сказали «что», не сказали «куда»</text>
+    <text class="s" x="436" y="261">таймер 30 минут</text>
+  </g>
+
+  <!-- К выдаче -->
+  <g class="node">
+    <rect x="780" y="60" width="200" height="66" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="796" y="87">К выдаче</text>
+    <text class="s" x="796" y="107">отложена в зону OUTBOUND</text>
+    <text class="s" x="796" y="121">выдать в цех нельзя</text>
+  </g>
+
+  <!-- В браке -->
+  <g class="node">
+    <rect x="780" y="200" width="200" height="66" fill="#2c1d1c" stroke="#d8605a"/>
+    <text class="t" x="796" y="227">В браке</text>
+    <text class="s" x="796" y="247">зона DEFECT,</text>
+    <text class="s" x="796" y="261">причина обязательна</text>
+  </g>
+
+  <!-- Выбыла -->
+  <g class="node">
+    <rect x="780" y="340" width="200" height="66" fill="#241a1a" stroke="#d8605a"/>
+    <text class="t" x="796" y="367">Выбыла</text>
+    <text class="s" x="796" y="387">в цех / клиенту / списана,</text>
+    <text class="s" x="796" y="401">в остатках не видна</text>
+  </g>
+
+  <!-- Архив -->
+  <g class="node">
+    <rect x="1070" y="340" width="150" height="66" fill="#1b1f26" stroke="#5f6f78"/>
+    <text class="t" x="1086" y="367" font-size="12">Архив</text>
+    <text class="s" x="1086" y="387">не удаляется,</text>
+    <text class="s" x="1086" y="401">история цела</text>
+  </g>
+
+  <!-- Записи о перемещении в виде вставки -->
+  <g class="node">
+    <rect x="420" y="420" width="300" height="120" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="436" y="446">Правило двух сканов</text>
+    <text class="s" x="436" y="468">1) скан «что» → вещь в «пути»</text>
+    <text class="s" x="436" y="486">2) скан «куда» → вещь «на месте»</text>
+    <text class="s" x="436" y="504">сканируется каждая полка отдельно;</text>
+    <text class="s" x="436" y="522">двигается то, что отсканировали</text>
+  </g>
+
+  <!-- связка: caramel -->
+  <g class="node">
+    <rect x="30" y="420" width="300" height="120" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="46" y="446">Три вида вещи</text>
+    <text class="s" x="46" y="468">коробка (BOX-…) переезжает целиком</text>
+    <text class="s" x="46" y="486">деталь внутри следует за коробкой</text>
+    <text class="s" x="46" y="504">отдельная деталь (PRT-…) ездит сама</text>
+    <text class="s" x="46" y="522">место (LOC-…) — только адрес</text>
+  </g>
+
+  <!-- Рёбра -->
+  <path class="edge info" d="M220 78 H300 Q330 78 330 108 V120 Q330 150 360 150 H420"/>
+  <text class="elabel" x="300" y="130">сверено с документом</text>
+
+  <path class="edge warn" d="M220 233 H420"/>
+  <text class="elabel" x="250" y="226">документ нашли →</text>
+  <text class="elabel" x="250" y="252">оформлен приход</text>
+
+  <path class="edge ok" d="M125 126 V200"/>
+  <text class="elabel" x="134" y="170">нет документа</text>
+
+  <path class="edge ok" d="M125 266 V420"/>
+  <text class="elabel" x="134" y="350">документ так и не нашёлся → брак/списание</text>
+
+  <path class="edge warn" d="M520 126 V200"/>
+  <text class="elabel" x="530" y="160">скан «что», сняли с места</text>
+
+  <path class="edge ok" d="M520 200 V126"/>
+  <text class="elabel" x="530" y="215" font-size="10">скан «куда»</text>
+
+  <path class="edge ok" d="M620 93 H780"/>
+  <text class="elabel" x="640" y="86">отложили в OUTBOUND</text>
+
+  <path class="edge ok" d="M620 233 H780"/>
+  <text class="elabel" x="640" y="226">обнаружен дефект</text>
+
+  <path class="edge ok" d="M880 126 V340"/>
+  <text class="elabel" x="890" y="230">выдано / уехало</text>
+
+  <path class="edge ok" d="M880 266 V340"/>
+  <text class="elabel" x="890" y="300">списано</text>
+
+  <path class="edge vio" d="M1070 373 H980"/>
+  <text class="elabel" x="990" y="366">выбыло навсегда</text>
+
+  <path class="edge vio" d="M780 300 Q700 330 640 300" stroke-dasharray="5 4"/>
+  <text class="elabel" x="640" y="330">перепроверено → на место</text>
+</svg>
+</div>
+
+<footer>Файл: maps/karta-1-sostoyaniya.html · Источник правил: docs/02-единицы-и-правила.md, docs/03-модель-данных.md</footer>
+</body>
+</html>
+
+
+
+

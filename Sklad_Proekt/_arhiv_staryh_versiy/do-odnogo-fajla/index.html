@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навигатор: всё внутри одного файла</title>
+<style>
+  :root{--bg:#f4f6f7;--card:#fff;--ink:#1b2428;--muted:#5d6d75;--line:#dbe3e8;--accent:#1f6f8b;--soft:#eaf2f5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;padding:30px 20px 70px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:29px;margin:0 0 8px;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:15.5px;margin:0 0 22px;max-width:840px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+  .tabs button{font:inherit;font-size:14px;padding:8px 13px;border:1px solid var(--line);background:#fff;border-radius:20px;cursor:pointer;color:var(--ink)}
+  .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .panel{display:none}
+  .panel.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:16.5px}
+  .card p{margin:0;font-size:14.5px;color:var(--muted)}
+  .card a{color:var(--accent);text-decoration:none;font-weight:600}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px;margin:8px 0}
+  th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600;color:#2c3d45;font-size:13.5px}
+  h2{font-size:19px;margin:26px 0 10px;border-bottom:2px solid var(--line);padding-bottom:6px}
+  .note{background:#fff8e8;border:1px solid #efd9ae;border-radius:10px;padding:12px 16px;font-size:14.5px;color:#6b5220;margin-top:18px}
+  pre{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;overflow:auto;line-height:1.7}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:9px 0 9px 44px;border-bottom:1px dashed var(--line);font-size:15px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Навигатор по складской системе</h1>
+<p class="lead">Всё внутри одного файла. Кнопки ниже переключают разделы — ничего докачивать и открывать отдельно не нужно, интернет не нужен.</p>
+
+<div class="tabs">
+  <button class="on" data-p="p0">Обзор</button>
+  <button data-p="p1r">01 Практики</button>
+  <button data-p="p1">02 Правила</button>
+  <button data-p="p3">03 Данные</button>
+  <button data-p="p4">04 Процессы</button>
+  <button data-p="p5">05 Что довести</button>
+  <button data-p="p6">06 Вопросы</button>
+  <button data-p="p7">07 Деньги и метрики</button>
+  <button data-p="pm">Карты</button>
+  <button data-p="pd">Демо</button>
+</div>
+
+<!-- 00 -->
+<div class="panel on" id="p0">
+<h2>Обзор и порядок действий</h2>
+<div class="card"><h3>Что это</h3><p>Проработанная система учёта деталей на складе: найти любую деталь за секунды, не терять места. Кода приложения здесь нет — только система.</p></div>
+<h2>Приём и размещение</h2>
+<ol>
+<li>Машина пришла. Открываем документ, сверяем фактическое с документом.</li>
+<li>Наклеиваем QR-метку на коробку (в метке только номер).</li>
+<li>Сканируем «что» (коробку) и «куда» (конкретную полку). Всё до наклейки — карантин.</li>
+</ol>
+<h2>Поиск и выдача</h2>
+<ol>
+<li>Вводим артикул, а не описание — получаем адрес: «зона A, стеллаж 03, полка 2, BOX-000031».</li>
+<li>Идём к полке, сканируем место и деталь.</li>
+<li>Выдаём: кому, когда. Если не сканировали «куда» — вещь «в пути», и это видно всем.</li>
+</ol>
+<h2>Пять шагов для запуска</h2>
+<ol class="steps">
+<li>Прочитать раздел «Что довести до идеала».</li>
+<li>Задать десять вопросов прямо на складе.</li>
+<li>Распечатать и наклеить номера на полки.</li>
+<li>Пройти один сценарий вручную: пришло → положил → нашёл → выдал.</li>
+<li>Только после этого — писать приложение.</li>
+</ol>
+<div class="note"><strong>Важно:</strong> это система учёта, а не бухгалтерский регламент. Официальные первичные документы остаются за 1С или аналогом.</div>
+</div>
+
+<!-- 02 -->
+<div class="panel" id="p1">
+<h2>Единицы учёта и правила</h2>
+<table>
+<tr><th>Объект</th><th>Что это</th><th>Зачем отдельно</th></tr>
+<tr><td><b>Место</b></td><td>зона / стеллаж / полка / ячейка</td><td>отвечает «куда»; у места есть тип и вместимость</td></tr>
+<tr><td><b>Коробка</b></td><td>упаковка</td><td>в ней может быть много разных деталей; её можно унести целиком</td></tr>
+<tr><td><b>Деталь</b></td><td>единица учёта</td><td>лежит в коробке или отдельно, ездит между коробками</td></tr>
+</table>
+<pre>LOC-A-03-2     ← место: зона A, стеллаж 03, полка 2
+BOX-000001     ← коробка
+PRT-000001     ← отдельная деталь (если достали из коробки)</pre>
+<h2>12 правил, которые нельзя нарушать</h2>
+<ol>
+<li>Одна вещь — одно место (кроме «в пути»).</li>
+<li>Количество не уходит в минус.</li>
+<li>Сумма частей не больше целого.</li>
+<li>Место не переполнено.</li>
+<li>Сканируется то, что двигается.</li>
+<li>Перемещение = скан «что» + скан «куда».</li>
+<li>История не редактируется.</li>
+<li>Карантин не смешивается с запасом.</li>
+<li>Брак не возвращается в оборот без отдельного события.</li>
+<li>У каждого события есть автор и время.</li>
+<li>Пустая коробка не удаляется сразу.</li>
+<li>Деталь не может быть в двух коробках одновременно.</li>
+</ol>
+<h2>Типы мест</h2>
+<table>
+<tr><th>Тип</th><th>Назначение</th><th>Выдавать?</th></tr>
+<tr><td>STORAGE</td><td>основное хранение</td><td>да</td></tr>
+<tr><td>PICK</td><td>часто берут</td><td>да</td></tr>
+<tr><td>QUARANTINE</td><td>ждём документ</td><td>нет</td></tr>
+<tr><td>DEFECT</td><td>брак</td><td>нет</td></tr>
+<tr><td>OUTBOUND</td><td>к выдаче</td><td>нет</td></tr>
+<tr><td>TRANSIT</td><td>виртуальная зона «в пути»</td><td>—</td></tr>
+</table>
+</div>
+
+<!-- 04 -->
+<div class="panel" id="p4">
+<h2>Процессы и сценарии</h2>
+<h3>Приёмка по документу</h3>
+<ol><li>Открыть документ</li><li>Сверить фактическое с документом</li><li>Наклеить метку на коробку</li><li>Внести позиции</li><li>Закрыть приёмку</li></ol>
+<h3>Приёмка без документа («жду документа»)</h3>
+<ol><li>Создать приёмку «без документа»</li><li>Описать позиции, фото</li><li>Отправить в карантин</li><li>Документ пришёл — привязать</li><li>Сверить и перевести в обычную</li></ol>
+<h3>Размещение</h3>
+<ol><li>Взять из очереди «ожидает размещения»</li><li>Сканировать объект</li><li>Выбрать место</li><li>Сканировать место</li><li>Подтвердить</li></ol>
+<h3>Поиск и выдача</h3>
+<ol><li>Ввести артикул</li><li>Выбрать в наличии</li><li>Прийти, сканировать полку</li><li>Сканировать деталь</li><li>Получатель и тип выдачи</li><li>Подтвердить</li></ol>
+<h3>Перемещение внутри склада</h3>
+<ol><li>Сканировать объект (вещь «в пути»)</li><li>Отнести</li><li>Сканировать место</li><li>Подтвердить или отменить</li></ol>
+<h2>12 ситуаций «а если?»</h2>
+<table>
+<tr><th>Ситуация</th><th>Что делает система</th></tr>
+<tr><td>Пришло не то, что в документе</td><td>Карантин, расхождение, решение заказывавшего</td></tr>
+<tr><td>Пришло меньше/больше</td><td>Принять факт, пометить расхождение, задача снабжению</td></tr>
+<tr><td>Деталь вынесли без скана</td><td>При возврате — «возврат без выдачи», запись в журнале</td></tr>
+<tr><td>Двое у одного места</td><td>Блокируется объект, а не место</td></tr>
+<tr><td>Коробка без метки</td><td>Выпустить метку, до этого выдача запрещена</td></tr>
+<tr><td>Метка не читается</td><td>Ввести номер вручную или перевыпустить</td></tr>
+<tr><td>Деталь на чужой полке</td><td>«Зафиксировать факт»: место исправляется с отметкой</td></tr>
+<tr><td>Коробка опустела</td><td>Количество 0, статус «пустая», в тару</td></tr>
+<tr><td>Одна деталь в двух коробках</td><td>Система не даёт привязать к двум местам</td></tr>
+<tr><td>Сотрудник уволился</td><td>Руководитель закрывает незакрытую операцию</td></tr>
+<tr><td>Пришло без документа</td><td>Карантин, задача через 7 дней</td></tr>
+<tr><td>Брак при выдаче</td><td>Сначала брак, потом искать замену</td></tr>
+</table>
+<h2>Таймеры</h2>
+<table>
+<tr><th>Что</th><th>Когда</th><th>Что делать</th></tr>
+<tr><td>Объект «в пути»</td><td>&gt; 30 мин / &gt; 2 ч</td><td>закрыть / тревога</td></tr>
+<tr><td>Приёмка открыта</td><td>&gt; 4 ч</td><td>закрыть или в карантин</td></tr>
+<tr><td>«Жду документа»</td><td>&gt; 7 дней</td><td>задача руководителю</td></tr>
+<tr><td>Выдано в цех</td><td>&gt; 30 дней</td><td>возврат или списание</td></tr>
+</table>
+</div>
+
+<!-- 05 -->
+<div class="panel" id="p5">
+<h2>Что довести до идеала</h2>
+<h3>Уже закрыто</h3>
+<table>
+<tr><th>Пробел</th><th>Чем закрыт</th></tr>
+<tr><td>QR хранит всё и врёт</td><td>в QR только номер</td></tr>
+<tr><td>Карточка смешивала коробку, деталь, место</td><td>три сущности</td></tr>
+<tr><td>История редактировалась</td><td>журнал без изменений</td></tr>
+<tr><td>Удаление стирало</td><td>выбытие</td></tr>
+<tr><td>Полка от стеллажа не отличалась</td><td>метка на каждой полке</td></tr>
+<tr><td>Брак и карантин в общем запасе</td><td>свои зоны</td></tr>
+<tr><td>Вещь терялась между сканами</td><td>«в пути» + таймер</td></tr>
+<tr><td>Нет проверки реальности</td><td>циклосверка</td></tr>
+</table>
+<h3>Доделать</h3>
+<ol>
+<li>Артикул обязателен.</li>
+<li>Импорт приходных документов (Excel/PDF).</li>
+<li>Правило «одна операция на место» при двух сотрудниках.</li>
+<li>Восстановление после потерянной метки.</li>
+<li>Жизненный цикл пустой коробки.</li>
+<li>Отчёт «забытые места».</li>
+<li>Решение про интернет/офлайн до кода.</li>
+<li>Ежедневная резервная копия.</li>
+<li>Принтер этикеток или самоклеящиеся листы.</li>
+<li>Кто может корректировать.</li>
+</ol>
+<h3>Критерии готовности</h3>
+<ul>
+<li>Любая вещь в одном из семи состояний.</li>
+<li>Поиск по артикулу — ответ за 3 секунды.</li>
+<li>События не изменяются и не удаляются.</li>
+<li>Точность учёта ≥ 98%.</li>
+<li>Резервная копия ежедневно.</li>
+</ul>
+</div>
+
+<!-- 06 -->
+<div class="panel" id="p6">
+<h2>Открытые вопросы</h2>
+<table>
+<tr><th>#</th><th>Вопрос</th><th>Если не ответят</th></tr>
+<tr><td>1</td><td>Есть артикулы у деталей?</td><td>свой номер при приходе</td></tr>
+<tr><td>2</td><td>Документы: бумага, PDF, Excel?</td><td>вводим вручную</td></tr>
+<tr><td>3</td><td>Сколько сотрудников, одновременно?</td><td>один на месте</td></tr>
+<tr><td>4</td><td>Есть интернет и телефон с камерой?</td><td>считаем, что есть</td></tr>
+<tr><td>5</td><td>Сколько коробок в день и мест?</td><td>50 в день, 200 мест</td></tr>
+<tr><td>6</td><td>Есть 1С/Excel уже?</td><td>отдельная система</td></tr>
+<tr><td>7</td><td>Один вход на склад?</td><td>зоны A, B, C</td></tr>
+<tr><td>8</td><td>Без документа — куда?</td><td>карантин</td></tr>
+<tr><td>9</td><td>Выдача в цех — за кем?</td><td>человек + участок</td></tr>
+<tr><td>10</td><td>Кто исправляет ошибки?</td><td>только руководитель</td></tr>
+</table>
+<p>Как закрыть: сходить на склад в день приёмки, повторить путь «пришло → положил → нашёл → выдал» и отметить, где пришлось вводить руками.</p>
+</div>
+
+<!-- 07 -->
+<div class="panel" id="p7">
+<h2>Экономика, роли, метрики, этапы</h2>
+<h3>Стоимость старта</h3>
+<table>
+<tr><th>Статья</th><th>Минимум</th><th>«Как в жизни»</th></tr>
+<tr><td>Наклейки на полки</td><td>листы A4 + принтер</td><td>принтер этикеток 15–20 тыс.</td></tr>
+<tr><td>Телефон/планшет</td><td>свой телефон</td><td>планшет 8" ~15 тыс.</td></tr>
+<tr><td>Хостинг</td><td>0 (локальный ПК)</td><td>300–600 руб./мес.</td></tr>
+</table>
+<p>Старт «минимум»: 1–3 тыс. руб. «Как в жизни»: 30–50 тыс. руб.</p>
+<h3>Роли</h3>
+<table>
+<tr><th>Роль</th><th>Может</th><th>Не может</th></tr>
+<tr><td>Складской работник</td><td>приёмка, размещение, выдача</td><td>править историю, справочники</td></tr>
+<tr><td>Мастер</td><td>искать, заявка на выдачу</td><td>двигать без скана</td></tr>
+<tr><td>Руководитель</td><td>всё, корректировки</td><td>—</td></tr>
+<tr><td>Только просмотр</td><td>видеть и выгружать</td><td>изменять</td></tr>
+</table>
+<h3>Метрики</h3>
+<table>
+<tr><th>Метрика</th><th>Цель</th></tr>
+<tr><td>Точность учёта</td><td>≥ 98% на старте</td></tr>
+<tr><td>Время в «пути»</td><td>≤ 5 мин</td></tr>
+<tr><td>Незакрытые «в пути»</td><td>0 на конец дня</td></tr>
+<tr><td>Поиск детали</td><td>≤ 10 сек</td></tr>
+<tr><td>Доля пустых коробок</td><td>≤ 20%</td></tr>
+</table>
+<h3>Этапы</h3>
+<ol>
+<li>Подготовка (1–2 нед): схема склада, наклейки, артикулы.</li>
+<li>Пилот (2–4 нед): один стеллаж, точность ≥ 95%.</li>
+<li>Расширение (1–2 мес): все стеллажи, сверка.</li>
+<li>Упрочнение: копии, права, отчёты.</li>
+</ol>
+</div>
+
+<!-- 01 -->
+<div class="panel" id="p1r">
+<h2>Мировые практики</h2>
+<ol>
+<li><b>GS1:</b> у каждой логистической единицы один серийный номер (SSCC), состав — в базе. Отсюда «QR = номер, не хранилище».</li>
+<li><b>Directed put-away:</b> система назначает место по правилам; зоны разделены (хранение / карантин / брак).</li>
+<li><b>Журнал событий:</b> состояние собирается из событий; исправление — новое событие. Отсюда запрет правок истории.</li>
+<li><b>Циклическая сверка:</b> небольшой пересчёт по графику, метрика точности; мировая цель ≥ 98%.</li>
+<li><b>Причина потерь — данные, а не люди:</b> устаревшие данные о месте, SKU в нескольких местах. Отсюда ответ «где» за секунды.</li>
+</ol>
+</div>
+
+<!-- 03 -->
+<div class="panel" id="p3">
+<h2>Модель данных</h2>
+<table>
+<tr><th>Сущность</th><th>Ключевые поля</th></tr>
+<tr><td>Деталь</td><td>код, артикул, наименование, способ учёта, количество, коробка, место, статус</td></tr>
+<tr><td>Коробка</td><td>код, метка, текущее место, статус</td></tr>
+<tr><td>Место</td><td>код, тип, родитель, назначение, порядок обхода</td></tr>
+<tr><td>Метка</td><td>код, тип объекта, объект, активна, заменяет</td></tr>
+<tr><td>Приход</td><td>номер, дата, поставщик, строки, кто принял</td></tr>
+<tr><td>Выдача/возврат</td><td>тип, кому, строки, основание</td></tr>
+</table>
+<h3>События журнала (22)</h3>
+<p>Осмотрен · Создано · Перемещение · Начало пути · Прибытие · Вложено в коробку · Изъято из коробки · Коробка вскрыта · Приход · Выдача · Возврат · Списание · Перевод в брак · На «жду документа» · Выдано/уехало · Изменение карточки · Переключение количества · Наклейка метки · Отключение метки · Отмена · Архив объекта</p>
+<h3>Нумерация</h3>
+<pre>Зона A / B / C
+Стеллаж 01…99
+Полка 1…8 (снизу вверх)
+Ячейка 1…9 (если делится)
+Адрес: A-03-2 или A-03-2-1
+Метка — на торец каждой полки, не на стеллаж</pre>
+</div>
+
+<!-- Карты -->
+<div class="panel" id="pm">
+<h2>Карта 1: состояния вещи</h2>
+<pre>Ожидает приёмки ──сверено──► На месте ──отложили──► К выдаче ──уехало──► Выбыла
+      │                         │  ▲                            
+      │ нет документа           │  │ скан «куда»               
+      ▼                         ▼  │                            
+  На карантине             В пути (таймер 30 мин)                 
+      │                         │                                 
+      └─ наход. документ ───► На месте                            
+                                └─ дефект ─► В браке ─► списано ─► Выбыла</pre>
+<h2>Карта 2: поток и склад</h2>
+<pre>Машина  →  Приёмка (сверка, метка)  →  Размещение (скан «что» → «куда»)
+                                             │
+                                             ▼
+                       Поиск по артикулу ──► адрес ──► Выдача
+                                             
+Зоны:  ZON-IN приёмка · ZON-QUAR карантин · ZON-DEF брак · ZON-OUT выдача
+Полки: A-01…A-99, полки 1–6, метка на каждой полке
+Коробка стоит на полке, детали внутри следуют за ней</pre>
+</div>
+
+<!-- Демо -->
+<div class="panel" id="pd">
+<h2>Демо: поиск детали</h2>
+<p style="color:#5d6d75;font-size:14px">Макет главного сценария. Введите номер — получите адрес и историю.</p>
+<div style="display:flex;gap:10px;margin:14px 0">
+  <input id="q" placeholder="ПД-4471, подшипник, хомут, в пути" style="flex:1;padding:13px 15px;font-size:16px;border:1px solid #d3dde2;border-radius:10px">
+  <button onclick="renderD()" style="padding:0 20px;font-size:15px;border:0;border-radius:10px;background:#1f6f8b;color:#fff;cursor:pointer">Найти</button>
+</div>
+<div id="dout"></div>
+<p style="font-size:13px;color:#5d6d75;margin-top:20px">Данные вымышлены. Форматы — из разделов 02 и 04.</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById(b.dataset.p).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+const ITEMS=[
+ {art:"ПД-4471",name:"Подшипник 6204 2RS",qty:10,um:"шт",box:"BOX-000031",loc:"A-03-2",since:"03.12.2026, 09:40",st:"на месте",
+  hist:[["03.12.2026 09:40","приёмка","ZON-IN → A-03-2"],["03.12.2026 09:45","вложено в коробку","BOX-000031"]]},
+ {art:"ПД-4472",name:"Подшипник 6305 ZZ",qty:4,um:"шт",box:"—",loc:"B-01-3",since:"02.12.2026, 14:10",st:"на месте",
+  hist:[["02.12.2026 14:10","прибытие","→ B-01-3"],["02.12.2026 16:02","перемещение","B-02-1 → B-01-3"]]},
+ {art:"ХМ-118",name:"Хомут червячный 32–50",qty:120,um:"шт",box:"BOX-000044",loc:"C-05-1",since:"28.11.2026, 11:00",st:"на месте",hist:[["28.11.2026 11:00","приёмка","ZON-IN → C-05-1"]]},
+ {art:"КР-902",name:"Крепёж комплект М8",qty:1,um:"компл",box:"BOX-000050",loc:"в пути",since:"03.12.2026, 12:15",st:"в пути",hist:[["03.12.2026 12:15","начало пути","A-01-4 → ?"]]},
+ {art:"ЭЛ-330",name:"Концевой выключатель",qty:2,um:"шт",box:"—",loc:"ZON-QUAR",since:"01.12.2026, 08:30",st:"на карантине",hist:[["01.12.2026 08:30","на карантин","→ ZON-QUAR"]]}
+];
+function renderD(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const out=document.getElementById('dout');
+  if(!q){out.innerHTML='';return;}
+  let r;
+  if(q.includes('пути')) r=ITEMS.filter(i=>i.loc==='в пути');
+  else r=ITEMS.filter(i=>(i.art+' '+i.name).toLowerCase().includes(q));
+  if(!r.length){out.innerHTML='<div style="background:#fff;border:1px dashed #d3dde2;border-radius:12px;padding:20px;text-align:center;color:#5d6d75">Не найдено</div>';return;}
+  out.innerHTML=r.map(i=>{
+    const cls=i.st==='на месте'?'':(i.st==='в пути'?'background:#fbf0d9;color:#7a5a12':'background:#fbe6e4;color:#8c322c');
+    const bg=i.st==='на месте'?'background:#e5f3ea;color:#256b4a':cls;
+    return `<div style="background:#fff;border:1px solid #dbe3e8;border-radius:14px;padding:16px 18px;margin-bottom:12px">
+    <div style="font-size:17px;font-weight:600">${i.art} — ${i.name}<span style="display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;margin-left:8px;${bg}">${i.st}</span></div>
+    <div style="color:#5d6d75;font-size:13.5px;margin:4px 0 10px">${i.qty} ${i.um}${i.box!=='—'?' · коробка '+i.box:''}</div>
+    <div style="background:#eaf4ef;border:1px solid #c2e2d3;border-radius:10px;padding:12px 14px">Где: <b style="font-size:19px">${i.loc}</b><br><span style="color:#4a5b63;font-size:13.5px">на этом месте с ${i.since}</span></div>
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px"><tr><th style="text-align:left;padding:6px 8px;background:#f7fafb;border-bottom:1px solid #e6ecef">Когда</th><th style="text-align:left;padding:6px 8px;background:#f7fafb;border-bottom:1px solid #e6ecef">Что</th><th style="text-align:left;padding:6px 8px;background:#f7fafb;border-bottom:1px solid #e6ecef">Откуда → куда</th></tr>
+    ${i.hist.map(h=>`<tr><td style="padding:6px 8px;border-bottom:1px solid #e6ecef">${h[0]}</td><td style="padding:6px 8px;border-bottom:1px solid #e6ecef">${h[1]}</td><td style="padding:6px 8px;border-bottom:1px solid #e6ecef">${h[2]}</td></tr>`).join('')}</table></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
+
+
+
+

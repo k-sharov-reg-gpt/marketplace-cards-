@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Склад деталей — карта 2: процесс и места</title>
+<style>
+  :root{--bg:#0f1417;--panel:#171f24;--ink:#e8eef2;--muted:#93a4ae;--line:#2b3941;
+    --ok:#3fb98a;--warn:#e0a33a;--bad:#d8605a;--info:#4f9dd6;--violet:#8f7fd4;--gray:#5f6f78}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding:28px}
+  header,main,footer{max-width:1440px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 6px;font-weight:600}
+  h2{font-size:16px;margin:0 0 10px;font-weight:600;color:#c8d6de}
+  .sub{color:var(--muted);font-size:13.5px;max-width:960px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 22px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto;margin-bottom:22px}
+  svg{display:block;width:100%;height:auto}
+  .b rect{stroke-width:1.5;rx:9}
+  .b text{fill:var(--ink);font-size:12px}
+  .b .t{font-size:12.5px;font-weight:600}
+  .b .s{fill:var(--muted);font-size:11px}
+  .edge{fill:none;stroke:var(--line);stroke-width:1.5;marker-end:url(#arr)}
+  .edge.ok{stroke:var(--ok)} .edge.warn{stroke:var(--warn)} .edge.bad{stroke:var(--bad)}
+  .edge.info{stroke:var(--info)} .edge.vio{stroke:var(--violet)}
+  .elabel{fill:var(--muted);font-size:10.5px}
+  footer{color:var(--muted);font-size:12.5px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Карта 2. Поток «от ворот до руки» и карта склада</h1>
+  <div class="sub">Верх — путь одной вещи за день: что сканируется на каждом шаге и куда попадает запись. Низ — где что лежит физически и как называются адреса.</div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--info)"></i>скан</span>
+    <span><i class="dot" style="background:var(--ok)"></i>нормальный путь</span>
+    <span><i class="dot" style="background:var(--warn)"></i>проблема/развилка</span>
+    <span><i class="dot" style="background:var(--gray)"></i>адрес/зона</span>
+  </div>
+</header>
+
+<main>
+<h2>2.1. Поток операций</h2>
+<div class="wrap">
+<svg viewBox="0 0 1180 440" width="1180" height="440" role="img" aria-label="Поток операций">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d909b"/>
+    </marker>
+  </defs>
+
+  <g class="b"><rect x="20" y="60" width="170" height="72" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="34" y="86">1. Машина пришла</text>
+    <text class="s" x="34" y="106">скан документа</text>
+    <text class="s" x="34" y="120">или «без документа»</text></g>
+
+  <g class="b"><rect x="250" y="60" width="170" height="72" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="264" y="86">2. Сверка и метки</text>
+    <text class="s" x="264" y="106">печать QR на коробку</text>
+    <text class="s" x="264" y="120">факт = документ</text></g>
+
+  <g class="b"><rect x="480" y="60" width="170" height="72" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="494" y="86">3. Размещение</text>
+    <text class="s" x="494" y="106">скан «что» → «куда»</text>
+    <text class="s" x="494" y="120">полка за полкой</text></g>
+
+  <g class="b"><rect x="710" y="60" width="170" height="72" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="724" y="86">4. Поиск</text>
+    <text class="s" x="724" y="106">артикул → адрес</text>
+    <text class="s" x="724" y="120">за 3–10 секунд</text></g>
+
+  <g class="b"><rect x="940" y="60" width="200" height="72" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="954" y="86">5. Выдача</text>
+    <text class="s" x="954" y="106">скан детали + получатель</text>
+    <text class="s" x="954" y="120">остаток − n</text></g>
+
+  <g class="b"><rect x="20" y="200" width="170" height="72" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="34" y="226">Карантин</text>
+    <text class="s" x="34" y="246">документ не найден</text>
+    <text class="s" x="34" y="260">или пришло не то</text></g>
+
+  <g class="b"><rect x="250" y="200" width="170" height="72" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="264" y="226">Расхождение</text>
+    <text class="s" x="264" y="246">меньше / больше</text>
+    <text class="s" x="264" y="260">задача снабжению</text></g>
+
+  <g class="b"><rect x="480" y="200" width="170" height="72" fill="#2c1d1c" stroke="#d8605a"/>
+    <text class="t" x="494" y="226">Брак / списание</text>
+    <text class="s" x="494" y="246">зона DEFECT</text>
+    <text class="s" x="494" y="260">причина обязательна</text></g>
+
+  <g class="b"><rect x="710" y="200" width="170" height="72" fill="#1c2a33" stroke="#8f7fd4"/>
+    <text class="t" x="724" y="226">Перемещение</text>
+    <text class="s" x="724" y="246">сказали «что»,</text>
+    <text class="s" x="724" y="260">не сказали «куда» = в пути</text></g>
+
+  <g class="b"><rect x="940" y="200" width="200" height="72" fill="#1c2a33" stroke="#8f7fd4"/>
+    <text class="t" x="954" y="226">Сверка / инвентаризация</text>
+    <text class="s" x="954" y="246">расхождения → задачи</text>
+    <text class="s" x="954" y="260">метрика точности</text></g>
+
+  <g class="b"><rect x="20" y="330" width="1120" height="60" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="36" y="354">Журнал событий (только дописывание)</text>
+    <text class="s" x="36" y="374">каждый шаг выше пишет строку: кто, что, откуда → куда, когда, по какому документу. Ничего не редактируется и не удаляется.</text></g>
+
+  <path class="edge info" d="M190 96 H250"/>
+  <path class="edge ok" d="M420 96 H480"/>
+  <path class="edge ok" d="M650 96 H710"/>
+  <path class="edge ok" d="M880 96 H940"/>
+  <path class="edge warn" d="M105 132 V200"/><text class="elabel" x="60" y="170">нет документа</text>
+  <path class="edge warn" d="M335 132 V200"/><text class="elabel" x="300" y="170">разница в количестве</text>
+  <path class="edge vio" d="M565 132 V200" stroke-dasharray="5 4"/><text class="elabel" x="572" y="170">дефект</text>
+  <path class="edge vio" d="M795 132 V200" stroke-dasharray="5 4"/><text class="elabel" x="802" y="170">передумали переставлять</text>
+  <path class="edge ok" d="M1040 132 V200"/><text class="elabel" x="1046" y="170">плановая сверка</text>
+  <path class="edge bad" d="M565 272 V330"/><text class="elabel" x="572" y="310">выбыло</text>
+  <path class="edge ok" d="M335 272 Q335 310 250 310"/>
+  
+</svg>
+</div>
+
+<h2>2.2. Карта склада и адреса</h2>
+<div class="wrap">
+<svg viewBox="0 0 1180 400" width="1180" height="400" role="img" aria-label="Карта склада">
+  <g class="b"><rect x="20" y="30" width="420" height="300" fill="#141c21" stroke="#5f6f78"/>
+    <text class="t" x="36" y="54">Зона A — основное хранение</text>
+    <text class="s" x="36" y="72">адрес: A-03-2  (стеллаж 03, полка 2)</text></g>
+
+  <g class="b"><rect x="60" y="90" width="90" height="220" fill="#1b262c" stroke="#4f9dd6"/>
+    <text class="s" x="76" y="110">стеллаж A-01</text>
+    <text class="s" x="76" y="130">полки 1–6</text>
+    <text class="s" x="76" y="150">метка на торец</text>
+    <text class="s" x="76" y="170">каждой полки</text></g>
+  <g class="b"><rect x="175" y="90" width="90" height="220" fill="#1b262c" stroke="#4f9dd6"/>
+    <text class="s" x="191" y="110">стеллаж A-02</text><text class="s" x="191" y="130">полки 1–6</text></g>
+  <g class="b"><rect x="290" y="90" width="90" height="220" fill="#1b262c" stroke="#4f9dd6"/>
+    <text class="s" x="306" y="110">стеллаж A-03</text><text class="s" x="306" y="130">полки 1–6</text></g>
+
+  <g class="b"><rect x="480" y="30" width="300" height="90" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="494" y="54">Приёмка</text>
+    <text class="s" x="494" y="74">распаковка, сверка,</text>
+    <text class="s" x="494" y="88">печать меток</text>
+    <text class="s" x="494" y="104">адрес ZON-IN</text></g>
+
+  <g class="b"><rect x="480" y="150" width="300" height="80" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="494" y="174">Карантин</text>
+    <text class="s" x="494" y="194">ждём документ,</text>
+    <text class="s" x="494" y="208">спорный приход</text>
+    <text class="s" x="494" y="222">адрес ZON-QUAR</text></g>
+
+  <g class="b"><rect x="480" y="250" width="300" height="80" fill="#2c1d1c" stroke="#d8605a"/>
+    <text class="t" x="494" y="274">Брак</text>
+    <text class="s" x="494" y="294">до решения руководителя</text>
+    <text class="s" x="494" y="308">адрес ZON-DEF</text></g>
+
+  <g class="b"><rect x="830" y="30" width="200" height="90" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="844" y="54">Зона выдачи</text>
+    <text class="s" x="844" y="74">OUTBOUND</text>
+    <text class="s" x="844" y="88">для цеха и клиента</text>
+    <text class="s" x="844" y="104">ZON-OUT</text></g>
+
+  <g class="b"><rect x="830" y="150" width="200" height="80" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="844" y="174">Горячие места</text>
+    <text class="s" x="844" y="194">PICK: часто берут</text>
+    <text class="s" x="844" y="208">рядом с выдачей</text></g>
+
+  <g class="b"><rect x="830" y="250" width="200" height="80" fill="#171f24" stroke="#5f6f78"/>
+    <text class="t" x="844" y="274">Виртуально: «в пути»</text>
+    <text class="s" x="844" y="294">не физическое место,</text>
+    <text class="s" x="844" y="308">а таймер на тревогу</text></g>
+
+  <g class="b"><rect x="1060" y="150" width="100" height="180" fill="#171f24" stroke="#5f6f78"/>
+    <text class="s" x="1074" y="174">Коробки</text>
+    <text class="t" x="1074" y="196">BOX-0031</text>
+    <text class="s" x="1074" y="216">коробка</text>
+    <text class="s" x="1074" y="232">стоит</text>
+    <text class="s" x="1074" y="248">на полке</text>
+    <text class="s" x="1074" y="264">внутри —</text>
+    <text class="s" x="1074" y="280">детали</text></g>
+
+  <path class="edge info" d="M630 120 V150"/>
+  <path class="edge ok" d="M780 190 H830"/>
+  <path class="edge ok" d="M480 60 H450 Q420 60 420 75"/><text class="elabel" x="300" y="0"/>
+  <path class="edge ok" d="M350 200 H480"/>
+  
+</svg>
+</div>
+</main>
+
+<footer>Файл: maps/karta-2-potok-i-sklad.html · Источник: docs/04-процессы-и-сценарии.md, docs/02-единицы-и-правила.md</footer>
+</body>
+</html>
+
+
+
+
+
+

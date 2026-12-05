@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навигатор по складской системе</title>
+<style>
+  :root{--bg:#f4f6f7;--card:#fff;--ink:#1b2428;--muted:#5d6d75;--line:#dbe3e8;--accent:#1f6f8b;--soft:#eaf2f5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;padding:30px 20px 70px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:16px;margin:0 0 24px;max-width:820px}
+  h2{font-size:19px;margin:32px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);display:block;transition:border-color .15s}
+  .card:hover{border-color:var(--accent)}
+  .card .n{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .card .t{font-weight:600;margin:2px 0 6px;font-size:15.5px}
+  .card .d{font-size:14px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;background:var(--card);font-size:14.5px;margin:10px 0 6px;border-radius:8px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600;font-size:13.5px;color:#2c3d45}
+  tr:last-child td{border-bottom:none}
+  td a{color:var(--accent);text-decoration:none;border-bottom:1px dashed rgba(31,111,139,.5)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+  .steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line);font-size:15px}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+  .note{background:#fff8e8;border:1px solid #efd9ae;border-radius:10px;padding:12px 16px;font-size:14.5px;color:#6b5220;margin-top:16px}
+  .files{list-style:none;padding:0;margin:8px 0;font-size:14.5px}
+  .files li{padding:5px 0;border-bottom:1px dashed var(--line)}
+  .files a{color:var(--accent);text-decoration:none}
+  code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Навигатор по складской системе</h1>
+<p class="lead">Что лежит в папке, что читать под какой вопрос и в каком порядке. Всё про учёт деталей на складе: найти любую деталь за секунды и не терять места. Кода приложения здесь нет — только проработанная система.</p>
+
+<h2>1. Главы — открывать по щелчку</h2>
+<div class="grid">
+  <a class="card" href="html/00-obzor.html"><div class="n">00</div><div class="t">Обзор и порядок действий</div><div class="d">Главное за 3 минуты: что изменилось и что делать.</div></a>
+  <a class="card" href="html/02-edinicy-i-pravila.html"><div class="n">02</div><div class="t">Единицы учёта и правила</div><div class="d">Три сущности, метки, статусы, 12 правил целостности.</div></a>
+  <a class="card" href="html/04-processy-i-scenarii.html"><div class="n">04</div><div class="t">Процессы и сценарии</div><div class="d">Шаги работы, 12 исключений, экраны, таймеры.</div></a>
+  <a class="card" href="html/06-chto-dovesti-do-ideala.html"><div class="n">06</div><div class="t">Что довести до идеала</div><div class="d">Что закрыто, что доделать, критерии готовности.</div></a>
+  <a class="card" href="html/07-otkrytye-voprosy.html"><div class="n">07</div><div class="t">Открытые вопросы</div><div class="d">10 вопросов для склада Евгения Леонидовича.</div></a>
+  <a class="card" href="html/08-ekonomika-roli-metriki-etapy.html"><div class="n">08</div><div class="t">Экономика, роли, метрики, этапы</div><div class="d">Деньги, кто что делает, как понять, что получилось.</div></a>
+  <a class="card" href="html/01-mirovye-praktiki.html"><div class="n">01</div><div class="t">Мировые практики</div><div class="d">На каких стандартах построено и почему.</div></a>
+  <a class="card" href="html/03-model-dannyh.html"><div class="n">03</div><div class="t">Модель данных</div><div class="d">Поля, события журнала, справочники — для программиста.</div></a>
+</div>
+
+<h2>2. Карты</h2>
+<div class="grid">
+  <a class="card" href="maps/karta-1-sostoyaniya.html"><div class="n">карта 1</div><div class="t">Состояния вещи</div><div class="d">Схема: как вещь переходит от приёмки до выбытия.</div></a>
+  <a class="card" href="maps/karta-2-potok-i-sklad.html"><div class="n">карта 2</div><div class="t">Поток и карта склада</div><div class="d">Путь «от ворот до руки» и адреса мест.</div></a>
+</div>
+
+<h2>3. Что читать под какой вопрос</h2>
+<table>
+  <thead><tr><th style="width:44%">Ваш вопрос</th><th style="width:34%">Куда идти</th><th>Сколько</th></tr></thead>
+  <tbody>
+    <tr><td>Хочу понять саму идею: как система вообще работает</td><td><a href="html/02-edinicy-i-pravila.html">02. Единицы учёта и правила</a></td><td>~12 мин</td></tr>
+    <tr><td>Хочу увидеть, что было не так в моей первоначальной схеме</td><td><a href="html/06-chto-dovesti-do-ideala.html">06. Что довести до идеала</a></td><td>~10 мин</td></tr>
+    <tr><td>Хочу проверить, что мы не забыли ни одной ситуации («а если так?»)</td><td><a href="html/04-processy-i-scenarii.html">04. Процессы и сценарии</a> — раздел 3, 12 исключений</td><td>~20 мин</td></tr>
+    <tr><td>Хочу понять, что делать на складе Евгения Леонидовича в первую очередь</td><td><a href="html/07-otkrytye-voprosy.html">07. Открытые вопросы</a></td><td>~7 мин</td></tr>
+    <tr><td>Сколько это стоит, кто что делает, как понять, что получилось</td><td><a href="html/08-ekonomika-roli-metriki-etapy.html">08. Экономика, роли, метрики, этапы</a></td><td>~12 мин</td></tr>
+    <tr><td>Почему именно так, а не иначе — на чём основано</td><td><a href="html/01-mirovye-praktiki.html">01. Мировые практики</a></td><td>~8 мин</td></tr>
+    <tr><td>Хочу показать программисту, что хранить в базе</td><td><a href="html/03-model-dannyh.html">03. Модель данных</a></td><td>~25 мин</td></tr>
+    <tr><td>Хочу наглядно, картинкой: как вещь живёт и где что на складе</td><td><a href="maps/karta-1-sostoyaniya.html">Карта 1</a> · <a href="maps/karta-2-potok-i-sklad.html">Карта 2</a></td><td>~5 мин</td></tr>
+    <tr><td>Всё сразу и по порядку</td><td><a href="html/vse-glavy.html">Все главы на одной странице</a></td><td>~1 ч</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Порядок чтения по роли</h2>
+<div class="grid">
+  <div class="card"><div class="n">владелец / заказчик</div><div class="t">15 минут, чтобы принять решение</div><div class="d">1) Карта 2 — как выглядит работа · 2) глава 06 — что доделать · 3) глава 08 — деньги и этапы.</div></div>
+  <div class="card"><div class="n">сотрудник склада</div><div class="t">20 минут, чтобы начать работать</div><div class="d">1) Карта 1 — что с вещью бывает · 2) глава 04, раздел 2 — процессы по шагам.</div></div>
+  <div class="card"><div class="n">программист</div><div class="t">40 минут до понимания задачи</div><div class="d">1) глава 02 — правила · 2) глава 03 — сущности и события · 3) глава 04 — экраны.</div></div>
+</div>
+
+<h2>5. Если времени совсем мало</h2>
+<p>Три файла, которые дают 80% понимания: <a href="maps/karta-2-potok-i-sklad.html">карта 2</a> (как всё устроено на картинке), <a href="html/02-edinicy-i-pravila.html">глава 02</a> (главные правила) и <a href="html/06-chto-dovesti-do-ideala.html">глава 06</a> (что осталось сделать).</p>
+
+<h2>6. Что делать дальше — по шагам</h2>
+<ol class="steps">
+  <li>Прочитать карту 2 и главу 06 — станет понятно, что изменилось против вашей идеи.</li>
+  <li>Открыть главу 07 и задать Евгению Леонидовичу 10 вопросов — прямо на складе, с телефоном.</li>
+  <li>Распечатать и наклеить номера на полки: без этого система не заработает.</li>
+  <li>Пройти один сценарий вручную: пришло → положил → нашёл → выдал.</li>
+  <li>Только после этого — писать приложение, когда процесс подтверждён руками.</li>
+</ol>
+
+<h2>7. Прочие форматы</h2>
+<ul class="files">
+  <li><a href="Sklad-Sistema.pdf">Всё одной книгой — PDF</a></li>
+  <li><a href="Sklad-Sistema.docx">Всё одной книгой — Word</a></li>
+  <li><a href="Navigator.pdf">Этот навигатор — PDF</a></li>
+  <li>Простые тексты глав — папка <code>txt</code></li>
+</ul>
+
+<div class="note"><strong>Важно:</strong> эти документы — проработанная система учёта, а не бухгалтерский регламент. Официальные первичные документы остаются за 1С или аналогом; здесь — про то, где физически лежит деталь и что с ней происходит.</div>
+</div>
+</body>
+</html>
+
