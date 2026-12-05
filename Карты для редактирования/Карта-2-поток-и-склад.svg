@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" viewBox="0 0 1180 440" width="1180" height="440" role="img" aria-label="Поток операций">
+  <rect x="0" y="0" width="1180" height="440" fill="#0f1417"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d909b"/>
+    </marker>
+  </defs>
+
+  <g class="b"><rect x="20" y="60" width="170" height="72" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="34" y="86" fill="#e8eef2" font-size="12.5" font-weight="600">1. Машина пришла</text>
+    <text class="s" x="34" y="106" fill="#93a4ae" font-size="11">скан документа</text>
+    <text class="s" x="34" y="120" fill="#93a4ae" font-size="11">или «без документа»</text></g>
+
+  <g class="b"><rect x="250" y="60" width="170" height="72" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="264" y="86" fill="#e8eef2" font-size="12.5" font-weight="600">2. Сверка и метки</text>
+    <text class="s" x="264" y="106" fill="#93a4ae" font-size="11">печать QR на коробку</text>
+    <text class="s" x="264" y="120" fill="#93a4ae" font-size="11">факт = документ</text></g>
+
+  <g class="b"><rect x="480" y="60" width="170" height="72" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="494" y="86" fill="#e8eef2" font-size="12.5" font-weight="600">3. Размещение</text>
+    <text class="s" x="494" y="106" fill="#93a4ae" font-size="11">скан «что» → «куда»</text>
+    <text class="s" x="494" y="120" fill="#93a4ae" font-size="11">полка за полкой</text></g>
+
+  <g class="b"><rect x="710" y="60" width="170" height="72" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="724" y="86" fill="#e8eef2" font-size="12.5" font-weight="600">4. Поиск</text>
+    <text class="s" x="724" y="106" fill="#93a4ae" font-size="11">артикул → адрес</text>
+    <text class="s" x="724" y="120" fill="#93a4ae" font-size="11">за 3–10 секунд</text></g>
+
+  <g class="b"><rect x="940" y="60" width="200" height="72" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="954" y="86" fill="#e8eef2" font-size="12.5" font-weight="600">5. Выдача</text>
+    <text class="s" x="954" y="106" fill="#93a4ae" font-size="11">скан детали + получатель</text>
+    <text class="s" x="954" y="120" fill="#93a4ae" font-size="11">остаток − n</text></g>
+
+  <g class="b"><rect x="20" y="200" width="170" height="72" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="34" y="226" fill="#e8eef2" font-size="12.5" font-weight="600">Карантин</text>
+    <text class="s" x="34" y="246" fill="#93a4ae" font-size="11">документ не найден</text>
+    <text class="s" x="34" y="260" fill="#93a4ae" font-size="11">или пришло не то</text></g>
+
+  <g class="b"><rect x="250" y="200" width="170" height="72" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="264" y="226" fill="#e8eef2" font-size="12.5" font-weight="600">Расхождение</text>
+    <text class="s" x="264" y="246" fill="#93a4ae" font-size="11">меньше / больше</text>
+    <text class="s" x="264" y="260" fill="#93a4ae" font-size="11">задача снабжению</text></g>
+
+  <g class="b"><rect x="480" y="200" width="170" height="72" fill="#2c1d1c" stroke="#d8605a"/>
+    <text class="t" x="494" y="226" fill="#e8eef2" font-size="12.5" font-weight="600">Брак / списание</text>
+    <text class="s" x="494" y="246" fill="#93a4ae" font-size="11">зона DEFECT</text>
+    <text class="s" x="494" y="260" fill="#93a4ae" font-size="11">причина обязательна</text></g>
+
+  <g class="b"><rect x="710" y="200" width="170" height="72" fill="#1c2a33" stroke="#8f7fd4"/>
+    <text class="t" x="724" y="226" fill="#e8eef2" font-size="12.5" font-weight="600">Перемещение</text>
+    <text class="s" x="724" y="246" fill="#93a4ae" font-size="11">сказали «что»,</text>
+    <text class="s" x="724" y="260" fill="#93a4ae" font-size="11">не сказали «куда» = в пути</text></g>
+
+  <g class="b"><rect x="940" y="200" width="200" height="72" fill="#1c2a33" stroke="#8f7fd4"/>
+    <text class="t" x="954" y="226" fill="#e8eef2" font-size="12.5" font-weight="600">Сверка / инвентаризация</text>
+    <text class="s" x="954" y="246" fill="#93a4ae" font-size="11">по расписанию, не из потока</text>
+    <text class="s" x="954" y="260" fill="#93a4ae" font-size="11">расхождения → задачи</text></g>
+
+  <g class="b"><rect x="20" y="330" width="1120" height="60" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="36" y="354" fill="#e8eef2" font-size="12.5" font-weight="600">Журнал событий (только дописывание)</text>
+    <text class="s" x="36" y="374" fill="#93a4ae" font-size="11">каждый шаг выше пишет строку: кто, что, откуда → куда, когда, по какому документу. Ничего не редактируется и не удаляется.</text></g>
+
+  <path class="edge info" d="M190 96 H250" fill="none" stroke="#4f9dd6" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M420 96 H480" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M650 96 H710" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M880 96 H940" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge warn" d="M105 132 V200" fill="none" stroke="#e0a33a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge warn" d="M335 132 V200" fill="none" stroke="#e0a33a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge vio" d="M565 132 V200" stroke-dasharray="5 4" fill="none" stroke="#8f7fd4" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge vio" d="M795 132 V200" stroke-dasharray="5 4" fill="none" stroke="#8f7fd4" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M190 236 H215 V110 H250" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge bad" d="M565 272 V330" fill="none" stroke="#d8605a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M335 272 V330" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <text class="elabel" x="15" y="170" fill="#93a4ae" font-size="10.5">нет документа</text>
+  <text class="elabel" x="345" y="170" fill="#93a4ae" font-size="10.5">разница в количестве</text>
+  <text class="elabel" x="572" y="170" fill="#93a4ae" font-size="10.5">нашли дефект</text>
+  <text class="elabel" x="802" y="170" fill="#93a4ae" font-size="10.5">передумали переставлять</text>
+  <text class="elabel" x="222" y="158" fill="#93a4ae" font-size="10.5">документ нашли</text>
+  <text class="elabel" x="572" y="310" fill="#93a4ae" font-size="10.5">выбыло</text>
+  <text class="elabel" x="345" y="310" fill="#93a4ae" font-size="10.5">в журнал</text>
+</svg>

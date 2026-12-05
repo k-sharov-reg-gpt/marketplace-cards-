@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" viewBox="0 0 1240 620" width="1240" height="620" role="img" aria-label="Схема состояний вещи">
+  <rect x="0" y="0" width="1240" height="620" fill="#0f1417"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d909b"/>
+    </marker>
+  </defs>
+<g>
+  <path class="edge ok" d="M220 93 H420" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge warn" d="M115 126 V200" fill="none" stroke="#e0a33a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M150 200 V126" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge bad" d="M160 266 V300 H820 V266" fill="none" stroke="#d8605a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge warn" d="M470 126 V200" fill="none" stroke="#e0a33a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M570 200 V126" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M620 93 H780" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge bad" d="M620 233 H780" fill="none" stroke="#d8605a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M920 126 H982 V340" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge bad" d="M880 266 V340" fill="none" stroke="#d8605a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge info" d="M980 373 H1090" fill="none" stroke="#4f9dd6" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge vio" d="M780 220 H700 V110 H620" stroke-dasharray="5 4" fill="none" stroke="#8f7fd4" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge bad" d="M830 126 V200" fill="none" stroke="#d8605a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path class="edge ok" d="M980 355 H1015 V40 H500 V60" fill="none" stroke="#3fb98a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text class="elabel" x="236" y="86" fill="#93a4ae" font-size="11">сверено с документом</text>
+  <text class="elabel" x="30" y="148" fill="#93a4ae" font-size="11">нет документа</text>
+  <text class="elabel" x="158" y="186" fill="#93a4ae" font-size="11">документ нашли — оформлен приход</text>
+  <text class="elabel" x="470" y="286" fill="#93a4ae" font-size="11">документ так и не нашёлся — брак или списание</text>
+  <text class="elabel" x="300" y="163" fill="#93a4ae" font-size="11">скан «что»</text>
+  <text class="elabel" x="578" y="163" fill="#93a4ae" font-size="11">скан «куда»</text>
+  <text class="elabel" x="700" y="86" fill="#93a4ae" font-size="11">OUTBOUND</text>
+  <text class="elabel" x="636" y="246" fill="#93a4ae" font-size="11">обнаружен дефект</text>
+  <text class="elabel" transform="rotate(90 997 250)" x="997" y="250" fill="#93a4ae" font-size="11">выдано или уехало</text>
+  <text class="elabel" x="888" y="306" fill="#93a4ae" font-size="11">списано</text>
+  <text class="elabel" x="1000" y="393" fill="#93a4ae" font-size="11">в архив</text>
+  <text class="elabel" x="480" y="180" fill="#93a4ae" font-size="11">перепроверено</text>
+  <text class="elabel" x="840" y="170" fill="#93a4ae" font-size="11">брак при выдаче</text>
+  <text class="elabel" x="700" y="34" fill="#93a4ae" font-size="11">возврат из цеха</text>
+  <text class="elabel" x="30" y="455" fill="#93a4ae" font-size="11">Пояснения к схеме — на них стрелки не указывают</text>
+</g>
+<!-- Ожидает приёмки -->
+  <g class="node">
+    <rect x="30" y="60" width="190" height="66" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="46" y="87" fill="#e8eef2" font-size="13.5" font-weight="600">Ожидает приёмки</text>
+    <text class="s" x="46" y="107" fill="#93a4ae" font-size="11.5">пришло, документ есть,</text>
+    <text class="s" x="46" y="121" fill="#93a4ae" font-size="11.5">ещё не сверено</text>
+  </g>
+
+  <!-- На карантине -->
+  <g class="node">
+    <rect x="30" y="200" width="190" height="66" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="46" y="227" fill="#e8eef2" font-size="13.5" font-weight="600">На карантине</text>
+    <text class="s" x="46" y="247" fill="#93a4ae" font-size="11.5">нет документа или</text>
+    <text class="s" x="46" y="261" fill="#93a4ae" font-size="11.5">пришло не по документу</text>
+  </g>
+
+  <!-- На месте -->
+  <g class="node">
+    <rect x="420" y="60" width="200" height="66" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="436" y="87" fill="#e8eef2" font-size="13.5" font-weight="600">На месте</text>
+    <text class="s" x="436" y="107" fill="#93a4ae" font-size="11.5">стоит в конкретном месте,</text>
+    <text class="s" x="436" y="121" fill="#93a4ae" font-size="11.5">доступна для выдачи</text>
+  </g>
+
+  <!-- В пути -->
+  <g class="node">
+    <rect x="420" y="200" width="200" height="66" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="436" y="227" fill="#e8eef2" font-size="13.5" font-weight="600">В пути</text>
+    <text class="s" x="436" y="247" fill="#93a4ae" font-size="11.5">сказали «что», не сказали «куда»</text>
+    <text class="s" x="436" y="261" fill="#93a4ae" font-size="11.5">таймер 30 минут</text>
+  </g>
+
+  <!-- К выдаче -->
+  <g class="node">
+    <rect x="780" y="60" width="200" height="66" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="796" y="87" fill="#e8eef2" font-size="13.5" font-weight="600">К выдаче</text>
+    <text class="s" x="796" y="107" fill="#93a4ae" font-size="11.5">отложена в зону OUTBOUND</text>
+    <text class="s" x="796" y="121" fill="#93a4ae" font-size="11.5">выдать в цех нельзя</text>
+  </g>
+
+  <!-- В браке -->
+  <g class="node">
+    <rect x="780" y="200" width="200" height="66" fill="#2c1d1c" stroke="#d8605a"/>
+    <text class="t" x="796" y="227" fill="#e8eef2" font-size="13.5" font-weight="600">В браке</text>
+    <text class="s" x="796" y="247" fill="#93a4ae" font-size="11.5">зона DEFECT,</text>
+    <text class="s" x="796" y="261" fill="#93a4ae" font-size="11.5">причина обязательна</text>
+  </g>
+
+  <!-- Выбыла -->
+  <g class="node">
+    <rect x="780" y="340" width="200" height="66" fill="#241a1a" stroke="#d8605a"/>
+    <text class="t" x="796" y="367" fill="#e8eef2" font-size="13.5" font-weight="600">Выбыла</text>
+    <text class="s" x="796" y="387" fill="#93a4ae" font-size="11.5">в цех / клиенту / списана,</text>
+    <text class="s" x="796" y="401" fill="#93a4ae" font-size="11.5">в остатках не видна</text>
+  </g>
+
+  <!-- Архив -->
+  <g class="node">
+    <rect x="1090" y="340" width="150" height="66" fill="#1b1f26" stroke="#5f6f78"/>
+    <text class="t" x="1086" y="367" font-size="12" fill="#e8eef2" font-weight="600">Архив</text>
+    <text class="s" x="1106" y="387" fill="#93a4ae" font-size="11.5">не удаляется,</text>
+    <text class="s" x="1106" y="401" fill="#93a4ae" font-size="11.5">история цела</text>
+  </g>
+
+  <!-- Записи о перемещении в виде вставки -->
+  <g class="node">
+    <rect x="420" y="470" width="300" height="120" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="436" y="496" fill="#e8eef2" font-size="13.5" font-weight="600">Правило двух сканов</text>
+    <text class="s" x="436" y="518" fill="#93a4ae" font-size="11.5">1) скан «что» → вещь в «пути»</text>
+    <text class="s" x="436" y="536" fill="#93a4ae" font-size="11.5">2) скан «куда» → вещь «на месте»</text>
+    <text class="s" x="436" y="554" fill="#93a4ae" font-size="11.5">сканируется каждая полка отдельно;</text>
+    <text class="s" x="436" y="572" fill="#93a4ae" font-size="11.5">двигается то, что отсканировали</text>
+  </g>
+
+  <!-- связка: caramel -->
+  <g class="node">
+    <rect x="30" y="470" width="300" height="120" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="46" y="496" fill="#e8eef2" font-size="13.5" font-weight="600">Три вида вещи</text>
+    <text class="s" x="46" y="518" fill="#93a4ae" font-size="11.5">коробка (BOX-…) переезжает целиком</text>
+    <text class="s" x="46" y="536" fill="#93a4ae" font-size="11.5">деталь внутри следует за коробкой</text>
+    <text class="s" x="46" y="554" fill="#93a4ae" font-size="11.5">отдельная деталь (PRT-…) ездит сама</text>
+    <text class="s" x="46" y="572" fill="#93a4ae" font-size="11.5">место (LOC-…) — только адрес</text>
+  </g>
+
+  <!-- Рёбра -->
+  </svg>

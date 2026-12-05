@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Склад деталей — топологическая карта: состояния</title>
+<style>
+  :root{
+    --bg:#0f1417; --panel:#171f24; --ink:#e8eef2; --muted:#93a4ae;
+    --line:#2b3941; --ok:#3fb98a; --warn:#e0a33a; --bad:#d8605a; --info:#4f9dd6; --violet:#8f7fd4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding:28px}
+  header{max-width:1400px;margin:0 auto 18px}
+  h1{font-size:22px;margin:0 0 6px;font-weight:600}
+  .sub{color:var(--muted);font-size:13.5px;max-width:900px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .wrap{max-width:1400px;margin:0 auto;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+  svg{display:block;width:100%;height:auto}
+  .node rect{stroke-width:1.6;rx:10}
+  .node text{fill:var(--ink);font-size:12.5px}
+  .node .t{font-size:13.5px;font-weight:600}
+  .node .s{fill:var(--muted);font-size:11.5px}
+  .edge{fill:none;stroke:var(--line);stroke-width:1.6;marker-end:url(#arr)}
+  .edge.ok{stroke:var(--ok)} .edge.warn{stroke:var(--warn)} .edge.bad{stroke:var(--bad)}
+  .edge.info{stroke:var(--info)} .edge.vio{stroke:var(--violet)}
+  .elabel{fill:var(--muted);font-size:11px}
+  footer{max-width:1400px;margin:14px auto 0;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Карта 1. Жизненный цикл вещи: состояния и переходы</h1>
+  <div class="sub">Каждая стрелка — событие в журнале. Состояние меняется только событием, вручную не ставится. Жёлтым — проблемные состояния, красным — выходы из оборота.</div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--ok)"></i>нормальный ход</span>
+    <span><i class="dot" style="background:var(--warn)"></i>требует внимания / таймер</span>
+    <span><i class="dot" style="background:var(--bad)"></i>выбытие / потеря</span>
+    <span><i class="dot" style="background:var(--info)"></i>приёмка</span>
+    <span><i class="dot" style="background:var(--violet)"></i>исправление</span>
+  </div>
+</header>
+
+<div class="wrap">
+<svg viewBox="0 0 1240 620" width="1240" height="620" role="img" aria-label="Схема состояний вещи">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d909b"/>
+    </marker>
+  </defs>
+<g>
+  <path class="edge ok" d="M220 93 H420"/>
+  <path class="edge warn" d="M115 126 V200"/>
+  <path class="edge ok" d="M150 200 V126"/>
+  <path class="edge bad" d="M160 266 V300 H820 V266"/>
+  <path class="edge warn" d="M470 126 V200"/>
+  <path class="edge ok" d="M570 200 V126"/>
+  <path class="edge ok" d="M620 93 H780"/>
+  <path class="edge bad" d="M620 233 H780"/>
+  <path class="edge ok" d="M920 126 H982 V340"/>
+  <path class="edge bad" d="M880 266 V340"/>
+  <path class="edge info" d="M980 373 H1090"/>
+  <path class="edge vio" d="M780 220 H700 V110 H620" stroke-dasharray="5 4"/>
+  <path class="edge bad" d="M830 126 V200"/>
+  <path class="edge ok" d="M980 355 H1015 V40 H500 V60"/>
+  <text class="elabel" x="236" y="86">сверено с документом</text>
+  <text class="elabel" x="30" y="148">нет документа</text>
+  <text class="elabel" x="158" y="186">документ нашли — оформлен приход</text>
+  <text class="elabel" x="470" y="286">документ так и не нашёлся — брак или списание</text>
+  <text class="elabel" x="300" y="163">скан «что»</text>
+  <text class="elabel" x="578" y="163">скан «куда»</text>
+  <text class="elabel" x="700" y="86">OUTBOUND</text>
+  <text class="elabel" x="636" y="246">обнаружен дефект</text>
+  <text class="elabel" transform="rotate(90 997 250)" x="997" y="250">выдано или уехало</text>
+  <text class="elabel" x="888" y="306">списано</text>
+  <text class="elabel" x="1000" y="393">в архив</text>
+  <text class="elabel" x="480" y="180">перепроверено</text>
+  <text class="elabel" x="840" y="170">брак при выдаче</text>
+  <text class="elabel" x="700" y="34">возврат из цеха</text>
+  <text class="elabel" x="30" y="455">Пояснения к схеме — на них стрелки не указывают</text>
+</g>
+<!-- Ожидает приёмки -->
+  <g class="node">
+    <rect x="30" y="60" width="190" height="66" fill="#1c2a33" stroke="#4f9dd6"/>
+    <text class="t" x="46" y="87">Ожидает приёмки</text>
+    <text class="s" x="46" y="107">пришло, документ есть,</text>
+    <text class="s" x="46" y="121">ещё не сверено</text>
+  </g>
+
+  <!-- На карантине -->
+  <g class="node">
+    <rect x="30" y="200" width="190" height="66" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="46" y="227">На карантине</text>
+    <text class="s" x="46" y="247">нет документа или</text>
+    <text class="s" x="46" y="261">пришло не по документу</text>
+  </g>
+
+  <!-- На месте -->
+  <g class="node">
+    <rect x="420" y="60" width="200" height="66" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="436" y="87">На месте</text>
+    <text class="s" x="436" y="107">стоит в конкретном месте,</text>
+    <text class="s" x="436" y="121">доступна для выдачи</text>
+  </g>
+
+  <!-- В пути -->
+  <g class="node">
+    <rect x="420" y="200" width="200" height="66" fill="#2c2517" stroke="#e0a33a"/>
+    <text class="t" x="436" y="227">В пути</text>
+    <text class="s" x="436" y="247">сказали «что», не сказали «куда»</text>
+    <text class="s" x="436" y="261">таймер 30 минут</text>
+  </g>
+
+  <!-- К выдаче -->
+  <g class="node">
+    <rect x="780" y="60" width="200" height="66" fill="#16281f" stroke="#3fb98a"/>
+    <text class="t" x="796" y="87">К выдаче</text>
+    <text class="s" x="796" y="107">отложена в зону OUTBOUND</text>
+    <text class="s" x="796" y="121">выдать в цех нельзя</text>
+  </g>
+
+  <!-- В браке -->
+  <g class="node">
+    <rect x="780" y="200" width="200" height="66" fill="#2c1d1c" stroke="#d8605a"/>
+    <text class="t" x="796" y="227">В браке</text>
+    <text class="s" x="796" y="247">зона DEFECT,</text>
+    <text class="s" x="796" y="261">причина обязательна</text>
+  </g>
+
+  <!-- Выбыла -->
+  <g class="node">
+    <rect x="780" y="340" width="200" height="66" fill="#241a1a" stroke="#d8605a"/>
+    <text class="t" x="796" y="367">Выбыла</text>
+    <text class="s" x="796" y="387">в цех / клиенту / списана,</text>
+    <text class="s" x="796" y="401">в остатках не видна</text>
+  </g>
+
+  <!-- Архив -->
+  <g class="node">
+    <rect x="1090" y="340" width="150" height="66" fill="#1b1f26" stroke="#5f6f78"/>
+    <text class="t" x="1086" y="367" font-size="12">Архив</text>
+    <text class="s" x="1106" y="387">не удаляется,</text>
+    <text class="s" x="1106" y="401">история цела</text>
+  </g>
+
+  <!-- Записи о перемещении в виде вставки -->
+  <g class="node">
+    <rect x="420" y="470" width="300" height="120" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="436" y="496">Правило двух сканов</text>
+    <text class="s" x="436" y="518">1) скан «что» → вещь в «пути»</text>
+    <text class="s" x="436" y="536">2) скан «куда» → вещь «на месте»</text>
+    <text class="s" x="436" y="554">сканируется каждая полка отдельно;</text>
+    <text class="s" x="436" y="572">двигается то, что отсканировали</text>
+  </g>
+
+  <!-- связка: caramel -->
+  <g class="node">
+    <rect x="30" y="470" width="300" height="120" fill="#171f24" stroke="#2b3941"/>
+    <text class="t" x="46" y="496">Три вида вещи</text>
+    <text class="s" x="46" y="518">коробка (BOX-…) переезжает целиком</text>
+    <text class="s" x="46" y="536">деталь внутри следует за коробкой</text>
+    <text class="s" x="46" y="554">отдельная деталь (PRT-…) ездит сама</text>
+    <text class="s" x="46" y="572">место (LOC-…) — только адрес</text>
+  </g>
+
+  <!-- Рёбра -->
+  </svg>
+</div>
+
+<footer>Файл: maps/karta-1-sostoyaniya.html · Источник правил: глава 02 «Единицы учёта и правила», глава 03 «Модель данных»</footer>
+</body>
+</html>
+
+
+
+
+
+
